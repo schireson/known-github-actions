@@ -180,6 +180,11 @@ jobs:
                 or IN("ptpython")  # Improperly identified packages
                 | not
               )
+            # MIT, but this release ships no license metadata
+            | select (
+                .Name == "setuptools" and .Version == "79.0.1" and .License == "UNKNOWN"
+                | not
+              )
             | select (.Author == "Known" | not)
             ')
           if [[ $output = "" ]]; then
